@@ -19,6 +19,7 @@ import {
 } from 'react-native';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { crear, escuchar, where } from '../../services/db';
+import { soloVisibles } from '../../lib/moderacion'; // RF-45: no mostrar mensajes ocultos (T-18)
 import { avisarParticipantes, marcarSalaVisible } from '../../services/notificaciones';
 import { useAuth } from '../../context/AuthContext';
 import type { Localidad, Mensaje } from '../../types/modelos';
@@ -70,7 +71,7 @@ export default function Chat() {
 
   // Se ordena en la app para no requerir un índice compuesto en Firestore
   useEffect(
-    () => escuchar<Mensaje>('mensajes', (m) => setMensajes(m.sort((a, b) => b.fecha - a.fecha)), where('sala', '==', sala)),
+    () => escuchar<Mensaje>('mensajes', (m) => setMensajes(soloVisibles(m).sort((a, b) => b.fecha - a.fecha)), where('sala', '==', sala)),
     [sala],
   );
 

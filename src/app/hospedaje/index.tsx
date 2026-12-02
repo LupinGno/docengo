@@ -14,6 +14,7 @@ import {
   precioDeTexto,
   TIPOS_HOSPEDAJE,
 } from '../../lib/hospedaje';
+import { soloVisibles } from '../../lib/moderacion'; // RF-45 (T-18)
 
 /** Fila de chips; tocar el chip activo lo quita (vuelve a "todas"). */
 function Chips(props: { opciones: string[]; etiqueta: (o: string) => string; valor: string; onElegir: (o: string) => void }) {
@@ -55,7 +56,7 @@ export default function Hospedajes() {
   const [maximo, setMaximo] = useState('');
 
   // Se ordena en la app (más barato primero) para no requerir un índice en Firestore
-  useEffect(() => escuchar<Hospedaje>('hospedajes', (l) => setHospedajes(l.sort((a, b) => a.precio - b.precio))), []);
+  useEffect(() => escuchar<Hospedaje>('hospedajes', (l) => setHospedajes(soloVisibles(l).sort((a, b) => a.precio - b.precio))), []);
 
   const lista = useMemo(
     () =>
