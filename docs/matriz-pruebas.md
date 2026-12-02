@@ -126,10 +126,10 @@ la hace y cómo salió.
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Tipo | Responsable | Resultado | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-35 | Alta | — | Al menos 3 opciones por localidad piloto con contacto funcional | PF, IN | Carlos | Pendiente | Pendiente |
-| RF-36 | Media | — | Publicar una opción y comprobar que los datos de contacto funcionan | PF | Carlos | Pendiente | Pendiente |
-| RF-37 | Media | — | Aplicar cada filtro (localidad, tipo, precio) y comprobar los resultados | PF | Carlos | Pendiente | Pendiente |
-| RF-38 | Media | — | Iniciar el contacto desde la ficha y comprobar que se abre el medio | PF | Carlos | Pendiente | Pendiente |
+| RF-35 | Alta | CB-HOS-1 a 11 | Al menos 3 opciones por localidad piloto con contacto funcional | PF, IN | Carlos | Pendiente | Pendiente |
+| RF-36 | Media | CB-HPV-1 a 12 | Publicar una opción y comprobar que los datos de contacto funcionan | PF | Carlos | Pendiente | Pendiente |
+| RF-37 | Media | CB-HOS-1 a 11 | Aplicar cada filtro (localidad, tipo, precio) y comprobar los resultados | PF | Carlos | Pendiente | Pendiente |
+| RF-38 | Media | CB-CTO-1 a 2 | Iniciar el contacto desde la ficha y comprobar que se abre el medio | PF | Carlos | Pendiente | Pendiente |
 
 ### 4.9 Transporte público — CU-09
 

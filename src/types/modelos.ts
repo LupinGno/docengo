@@ -130,8 +130,10 @@ export type Hospedaje = Coordenada & {
   localidad: Localidad;
   precio: number; // precio de referencia mensual en MXN
   descripcion: string;
-  contacto: string; // teléfono o WhatsApp
+  contacto: string; // teléfono de 10 dígitos (sirve para llamar y para WhatsApp)
+  consentimiento: true; // el arrendador aceptó que su teléfono aparezca en DocenGo (SRS 2.5)
   autorId: string;
+  fecha: number;
 };
 
 // RF-26 a RF-29. Colección: "lugares"
