@@ -1,12 +1,15 @@
-// Registro, inicio y cierre de sesión (RF-05, RF-06, RF-08).
+// Registro, inicio y cierre de sesión (RF-05, RF-06, RF-08), perfil (RF-01) y eliminar cuenta (RF-09).
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
   signOut,
   updateProfile,
 } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
+import { deleteDoc, doc, setDoc } from 'firebase/firestore';
 import { auth, db } from './firebase';
 
 export async function registrar(nombre: string, correo: string, contrasena: string) {
@@ -34,4 +37,21 @@ export function restablecerContrasena(correo: string) {
 
 export function cerrarSesion() {
   return signOut(auth);
+}
+
+// RF-01: el nombre también se guarda en la cuenta, para los mensajes y lugares nuevos.
+export async function actualizarNombre(nombre: string) {
+  if (auth.currentUser) await updateProfile(auth.currentUser, { displayName: nombre.trim() });
+}
+
+// RF-09: eliminar la cuenta. Firebase pide volver a escribir la contraseña antes de borrar.
+// Se borran el perfil (usuarios/{uid}), el registro de avisos (avisos/{uid}) y la cuenta.
+// Las publicaciones (alertas, lugares, mensajes, hospedajes) se conservan.
+export async function eliminarCuenta(contrasena: string) {
+  const usuario = auth.currentUser;
+  if (!usuario?.email) throw new Error('Sin sesión');
+  await reauthenticateWithCredential(usuario, EmailAuthProvider.credential(usuario.email, contrasena));
+  await deleteDoc(doc(db, 'avisos', usuario.uid));
+  await deleteDoc(doc(db, 'usuarios', usuario.uid));
+  await deleteUser(usuario);
 }
