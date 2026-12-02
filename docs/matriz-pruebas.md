@@ -144,9 +144,9 @@ la hace y cómo salió.
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Tipo | Responsable | Resultado | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-43 | Media | — | Cambiar el rol de un usuario de prueba y comprobar los permisos resultantes | PF, PS | Por asignar | Pendiente | N/A |
-| RF-44 | Media | — | Cargar un lote de servicios y comprobar su disponibilidad en la app | PF | Por asignar | Pendiente | N/A |
-| RF-45 | Media | — | Ocultar un contenido reportado (p. ej. desde `reportes`) y comprobar que deja de verse | PF, PS | Por asignar | Pendiente | N/A |
+| RF-43 | Media | CB-ROL-1 a 3, CB-MOD-4 | Cambiar el rol de un usuario de prueba y comprobar los permisos resultantes | PF, PS | Carlos (T-18) | Pendiente | N/A |
+| RF-44 | Media | CB-LOT-1 a 8, CB-SRL-1 a 6 | Cargar un lote de servicios y comprobar su disponibilidad en la app | PF | Carlos (T-22) | Pendiente | N/A |
+| RF-45 | Media | CB-MOD-1 a 6 | Ocultar un contenido reportado (p. ej. desde `reportes`) y comprobar que deja de verse | PF, PS | Carlos (T-18) | Pendiente | N/A |
 
 ---
 
