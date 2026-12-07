@@ -33,7 +33,7 @@ punto en la consola de Firebase y en el celular.
 | H1 | **Alta** | Cualquiera con sesión podía leer `usuarios`, donde está el **correo** de cada docente | RNF-05 | S8 | **Corregido (A)** | Alexis |
 | H2 | **Alta** | Cualquiera con sesión puede leer `alertas.autorId` y `alertas/{id}/votos/{uid}`, así que se sabe quién reportó y quién votó. Además la alerta guarda la **posición GPS de quien la hizo** | RN-04, RNF-06 | S9, S10 | Pendiente (E) | Carlos |
 | H3 | Media | Con la regla genérica, el autor puede cambiar `autorId` al editar, y no se revisan los campos. En `mensajes` el texto no tenía límite | RNF-03, RNF-04 | S6 | `mensajes`: **corregido (B)**. Lo demás: pendiente (C) | Alexis y Carlos |
-| H4 | Media | El bloqueo por 3 intentos solo existe dentro de la app: si la cierras y la vuelves a abrir, puedes intentar otra vez | RF-06, RN-06 | S4 | **Confirmado en el celular (6 dic)**. Pendiente (E) | Carlos |
+| H4 | Media | El bloqueo por 3 intentos solo existe dentro de la app: si la cierras y la vuelves a abrir, puedes intentar otra vez | RF-06, RN-06 | S4 | **Confirmado en el celular (6 dic)**. Issue #18 | Carlos |
 | H5 | Media | `signOut` no cancela el token de la sesión: Firebase lo sigue aceptando hasta que vence (1 hora) | RNF-02 | S3 | Anotarlo en el SRS | Equipo |
 | H6 | Media | Firebase Auth guarda las contraseñas con hash (scrypt), no con AES-256 como dice el SRS. Además `.gitignore` no ignora `.env` | RNF-01 | S1, S2 | SRS: anotarlo. `.gitignore`: pendiente (D) | Equipo y Carlos |
 | H7 | Media | Cualquiera con sesión puede leer los tokens de notificaciones, y la API de Expo no pide cuenta: alguien podría mandar avisos falsos | RNF-05 | S8 | Lo aceptamos para el piloto | Alexis |
@@ -146,7 +146,7 @@ van en `.env`, pero hoy solo se ignora `.env*.local`.
 | Paso | Qué debe pasar | Resultado |
 |---|---|---|
 | Poner 3 veces la contraseña mal | Sale "Cuenta bloqueada… Contacta a soporte" | ✅ Cumple (6 dic) |
-| Cerrar la app por completo, abrirla y entrar con la contraseña correcta | Sigue bloqueada | ❌ No cumple (6 dic): se desbloquea y entra (H4) |
+| Cerrar la app por completo, abrirla y entrar con la contraseña correcta | Sigue bloqueada | ❌ No cumple (6 dic): se desbloquea y entra (H4, #18) |
 
 ### S5. Permisos por rol (Área de pruebas de reglas) (RNF-03, RN-03, RN-08, PS). Responsable: Alexis
 
@@ -284,7 +284,7 @@ Si algún resultado no es el que debe salir, abrir un issue con el título
 
 | Issue | Revisión y caso | Hallazgo | Responsable | Estado |
 |---|---|---|---|---|
-| Por abrir: `[T-28][S4][paso 2] El bloqueo no persiste al reabrir la app` | S4, paso 2 | H4 | Carlos | Por abrir (es el mismo que el paso 1.7 de T-27) |
+| #18 `[T-27][F1][RF-06] El bloqueo no persiste al reabrir la app` | S4, paso 2 | H4 | Carlos | Abierto (cubre también el paso 1.7 de T-27) |
 
 ## 7. Cómo pasar esto a la matriz
 
