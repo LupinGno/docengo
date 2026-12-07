@@ -18,6 +18,9 @@ la hace y cómo salió.
   en [`piloto/`](piloto/01-protocolo.md). La columna Piloto se llena como dice la sección 5 del
   [informe final](piloto/07-informe-final.md#5-cómo-llenar-la-columna-piloto-de-la-matriz), y
   las excepciones del criterio A-11 están en la sección 3 del mismo informe.
+- **Corrida del 6 de diciembre de 2026** (`main`, `9ffd522`): resultados de T-27 (F1, F6, F9 y
+  F10), de T-28 (S3, S4, S7 y S8) y de los conteos de T-29. RF-06 y A-3 fallan por el bloqueo
+  (H4, issue por abrir para Carlos) y RF-03 queda fuera del MVP.
 - **Falta:** agregar los flujos F2 a F8 cuando tengamos el Anexo B del plan de trabajo.
 
 ## Cómo leer la matriz
@@ -57,20 +60,20 @@ la hace y cómo salió.
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Tipo | Responsable | Resultado | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-01 | Media | CB-PER-1 a 7 | Crear un perfil, cerrar sesión y comprobar que la información se conserva | PF | Carlos | Pendiente | Pendiente |
-| RF-02 | Media | CB-PER-1 a 4 | Cambiar una preferencia y verificar que las contribuciones anteriores conservan contenido y autoría | PF | Carlos | Pendiente | Pendiente |
-| RF-03 | Baja | — | Cambiar el idioma y comprobar que las etiquetas se actualizan sin reiniciar los datos | PF | Por asignar | Pendiente | Pendiente |
+| RF-01 | Media | CB-PER-1 a 7 | Crear un perfil, cerrar sesión y comprobar que la información se conserva | PF | Carlos | Pasa | Pendiente |
+| RF-02 | Media | CB-PER-1 a 4 | Cambiar una preferencia y verificar que las contribuciones anteriores conservan contenido y autoría | PF | Carlos | Pasa | Pendiente |
+| RF-03 | Baja | — | Cambiar el idioma y comprobar que las etiquetas se actualizan sin reiniciar los datos | PF | Por asignar | N/A | N/A |
 | RF-04 | Media | CB-MAP-1 a 4, CB-PRF-1 a 6 | Configurar las categorías visibles y comprobar que el mapa las respeta en la siguiente sesión | PF | José (T-05) | Pasa | Pendiente |
 
 ### 4.2 Registro, autenticación y cuenta — CU-01
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Tipo | Responsable | Resultado | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-05 | Alta | CB-VAL-1 a 6 | Registrar una cuenta y verificar mediante auditoría que la contraseña está cifrada | PF, IN | Carlos | Pendiente | Pendiente |
-| RF-06 | Alta | CB-INT-1 a 6, CB-LOG-1 a 10, CB-PER-6 | Iniciar sesión con credenciales válidas e inválidas; al tercer intento la cuenta se bloquea | PF, PS | Carlos | Pendiente | Pendiente |
-| RF-07 | Media | CB-REC-1 a 3 | Solicitar el restablecimiento y completar el cambio de contraseña | PF | Carlos | Pendiente | Pendiente |
-| RF-08 | Media | — | Cerrar sesión y comprobar que las funciones protegidas piden autenticación otra vez | PF, PS | Carlos | Pendiente | Pendiente |
-| RF-09 | Media | CB-CTA-1 a 4 | Editar un dato y eliminar una cuenta de prueba confirmando la acción | PF | Carlos | Pendiente | Pendiente |
+| RF-05 | Alta | CB-VAL-1 a 6 | Registrar una cuenta y verificar mediante auditoría que la contraseña está cifrada | PF, IN | Carlos | Pasa | Pendiente |
+| RF-06 | Alta | CB-INT-1 a 6, CB-LOG-1 a 10, CB-PER-6 | Iniciar sesión con credenciales válidas e inválidas; al tercer intento la cuenta se bloquea | PF, PS | Carlos | Falla (H4: el bloqueo no persiste al reabrir) | Pendiente |
+| RF-07 | Media | CB-REC-1 a 3 | Solicitar el restablecimiento y completar el cambio de contraseña | PF | Carlos | Pasa | Pendiente |
+| RF-08 | Media | — | Cerrar sesión y comprobar que las funciones protegidas piden autenticación otra vez | PF, PS | Carlos | Pasa | Pendiente |
+| RF-09 | Media | CB-CTA-1 a 4 | Editar un dato y eliminar una cuenta de prueba confirmando la acción | PF | Carlos | Pasa | Pendiente |
 
 ### 4.3 Mapa interactivo — CU-03
 
@@ -126,10 +129,10 @@ la hace y cómo salió.
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Tipo | Responsable | Resultado | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-35 | Alta | CB-HOS-1 a 11 | Al menos 3 opciones por localidad piloto con contacto funcional | PF, IN | Carlos | Pendiente | Pendiente |
-| RF-36 | Media | CB-HPV-1 a 12 | Publicar una opción y comprobar que los datos de contacto funcionan | PF | Carlos | Pendiente | Pendiente |
-| RF-37 | Media | CB-HOS-1 a 11 | Aplicar cada filtro (localidad, tipo, precio) y comprobar los resultados | PF | Carlos | Pendiente | Pendiente |
-| RF-38 | Media | CB-CTO-1 a 2 | Iniciar el contacto desde la ficha y comprobar que se abre el medio | PF | Carlos | Pendiente | Pendiente |
+| RF-35 | Alta | CB-HOS-1 a 11 | Al menos 3 opciones por localidad piloto con contacto funcional | PF, IN | Carlos | Pasa | Pendiente |
+| RF-36 | Media | CB-HPV-1 a 12 | Publicar una opción y comprobar que los datos de contacto funcionan | PF | Carlos | Pasa | Pendiente |
+| RF-37 | Media | CB-HOS-1 a 11 | Aplicar cada filtro (localidad, tipo, precio) y comprobar los resultados | PF | Carlos | Pasa | Pendiente |
+| RF-38 | Media | CB-CTO-1 a 2 | Iniciar el contacto desde la ficha y comprobar que se abre el medio | PF | Carlos | Pasa | Pendiente |
 
 ### 4.9 Transporte público — CU-09
 
@@ -144,9 +147,9 @@ la hace y cómo salió.
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Tipo | Responsable | Resultado | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-43 | Media | CB-ROL-1 a 3, CB-MOD-4 | Cambiar el rol de un usuario de prueba y comprobar los permisos resultantes | PF, PS | Carlos (T-18) | Pendiente | N/A |
-| RF-44 | Media | CB-LOT-1 a 8, CB-SRL-1 a 6 | Cargar un lote de servicios y comprobar su disponibilidad en la app | PF | Carlos (T-22) | Pendiente | N/A |
-| RF-45 | Media | CB-MOD-1 a 6 | Ocultar un contenido reportado (p. ej. desde `reportes`) y comprobar que deja de verse | PF, PS | Carlos (T-18) | Pendiente | N/A |
+| RF-43 | Media | CB-ROL-1 a 3, CB-MOD-4 | Cambiar el rol de un usuario de prueba y comprobar los permisos resultantes | PF, PS | Carlos (T-18) | Pasa | N/A |
+| RF-44 | Media | CB-LOT-1 a 8, CB-SRL-1 a 6 | Cargar un lote de servicios y comprobar su disponibilidad en la app | PF | Carlos (T-22) | Pasa | N/A |
+| RF-45 | Media | CB-MOD-1 a 6 | Ocultar un contenido reportado (p. ej. desde `reportes`) y comprobar que deja de verse | PF, PS | Carlos (T-18) | Pasa | N/A |
 
 ---
 
@@ -212,13 +215,13 @@ la hace y cómo salió.
 |---|---|---|---|
 | A-1 | La app se instala y ejecuta el flujo principal en el dispositivo de prueba y en al menos un dispositivo o emulador Android e iOS | RNF-17 | Pendiente |
 | A-2 | El flujo "registrarse, buscar un servicio cercano y consultar la alerta de una zona" funciona de extremo a extremo | RF-05, RF-16, RF-31 | Pendiente |
-| A-3 | Las contraseñas se almacenan de forma segura y la cuenta se bloquea al tercer intento fallido | RF-05, RF-06, RNF-01 | Pendiente |
-| A-4 | El mapa muestra las tres categorías de puntos y toda zona de riesgo despliega su alerta | RF-11, RF-31 | Pendiente |
+| A-3 | Las contraseñas se almacenan de forma segura y la cuenta se bloquea al tercer intento fallido | RF-05, RF-06, RNF-01 | Falla (RF-06, H4) |
+| A-4 | El mapa muestra las tres categorías de puntos y toda zona de riesgo despliega su alerta | RF-11, RF-31 | Pasa |
 | A-5 | Los establecimientos de la BD de prueba aparecen geolocalizados | RF-16 | Pendiente |
 | A-6 | El mapa carga en segundos en al menos el 90 % de 20 pruebas | RNF-08 | Pendiente |
 | A-7 | El chat entrega los mensajes entre dos dispositivos en segundos | RF-20, RNF-09 | Pendiente |
-| A-8 | La región piloto tiene al menos 5 lugares destacados y 3 opciones de hospedaje por localidad con contacto funcional (conteo en [`datos-piloto.md`](datos-piloto.md)) | RF-26, RF-35 | Pendiente |
-| A-9 | Las paradas aparecen en el mapa y la alerta de medio alternativo se despliega en zonas sin cobertura | RF-39, RF-40 | Pendiente |
+| A-8 | La región piloto tiene al menos 5 lugares destacados y 3 opciones de hospedaje por localidad con contacto funcional (conteo en [`datos-piloto.md`](datos-piloto.md)) | RF-26, RF-35 | Pasa |
+| A-9 | Las paradas aparecen en el mapa y la alerta de medio alternativo se despliega en zonas sin cobertura | RF-39, RF-40 | Pasa |
 | A-10 | Los casos de prueba de prioridad Alta se ejecutan sin defectos críticos abiertos | Todos los de prioridad Alta | Pendiente |
 | A-11 | El piloto alcanza buen nivel de satisfacción y de finalización del flujo principal, o se documentan las excepciones (resultados y excepciones en el [informe final](piloto/07-informe-final.md)) | RNF-12, RNF-13 | Pendiente |
 | A-12 | El prototipo se entrega validado antes de terminar la primera semana de diciembre de 2026 | — | Pendiente |
